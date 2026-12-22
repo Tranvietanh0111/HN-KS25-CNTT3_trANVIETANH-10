@@ -3,7 +3,7 @@
 - **Mã đề:** 10
 - **Họ tên:Trần Việt Anh**
 - **Lớp:CNTT3**
-- **Link repository:**
+- **Link repository:https://github.com/Tranvietanh0111/HN-KS25-CNTT3_trANVIETANH-10**
 - **Hệ điều hành (Windows/macOS):Windows**
 - **Phiên bản Python (gõ `python --version`):Python 3.15.2**
 

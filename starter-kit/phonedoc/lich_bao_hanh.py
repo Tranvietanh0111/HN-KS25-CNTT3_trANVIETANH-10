@@ -50,7 +50,7 @@ class LichBaoHanh:
             return False
         vi_tri = self.ds_bao_hanh.index(ma_bao_hanh)
         self.ds_bao_hanh.pop(vi_tri)
-        self._lich_su.append(("huy", ma_bao_hanh, vi_tri))
+        self._lich_su.push(("huy", ma_bao_hanh, vi_tri))
         self._lam_lai=ArrayStack()
         return True
 
@@ -60,29 +60,29 @@ class LichBaoHanh:
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
         # HOAN_THIEN
-        if not self._lich_su:
+        if self._lich_su.is_empty():
             return None
         thao_tac = self._lich_su.pop()
         ma_bao_hanh = thao_tac[1]
-        if thao_tac[0] == "them":
+        if thao_tac[0] == "dat":
             self.ds_bao_hanh.pop()
         else:
             self.ds_bao_hanh.insert(thao_tac[2], ma_bao_hanh)
 
-        self._lam_lai.append(thao_tac)
+        self._lam_lai.push(thao_tac)
         return ma_bao_hanh
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_bao_hanh (không gọi dat_bao_hanh, huy_bao_hanh),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã bảo hành. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
-        if not self._lam_lai:
+        if self._lam_lai.is_empty():
             return None
         thao_tac = self._lam_lai.pop()
         ma_bao_hanh = thao_tac[1]
-        if thao_tac[0] == "them":
+        if thao_tac[0] == "dat":
             self.ds_bao_hanh.append(ma_bao_hanh)
         else:
             self.ds_bao_hanh.pop(thao_tac[2])
-        self._lich_su.append(thao_tac)
+        self._lich_su.push(thao_tac)
         return ma_bao_hanh

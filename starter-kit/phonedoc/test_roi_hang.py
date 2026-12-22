@@ -4,12 +4,22 @@ Khi viết thân hàm test, xoá dòng assert False đi kèm.
 """
 from hang_doi import LinkedQueue
 
-
 def test_roi_may_cuoi_hang():
     # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    for ma in ["BH-111", "BH-222", "BH-333"]:
+        q.enqueue(ma)
+    assert q.roi_hang("BH-333") is True
+    q.enqueue("BH-444")
+    assert q.to_list() == ["BH-111", "BH-222", "BH-444"]
+    assert q.size() == 3
 
 
 def test_roi_may_dau_hang():
     # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    q.enqueue("BH-111")
+    q.enqueue("BH-222")
+    assert q.roi_hang("BH-111") is True
+    assert q.dequeue() == "BH-222"
+    assert q.is_empty()
